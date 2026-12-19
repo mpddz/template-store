@@ -1,5 +1,36 @@
 # Roadmap
 
+## Selesai
+
+### Fondasi
+- [x] Scaffold Next.js 16 + React 19 + Tailwind 4 + TypeScript
+- [x] Skema database Supabase (produk, varian, foto, pesanan, item pesanan, pengaturan)
+- [x] RLS untuk semua tabel + bucket storage `product-images`
+- [x] Grant privileges untuk role `anon` / `authenticated`
+- [x] Git repo + push ke GitHub
+
+### Storefront publik
+- [x] Home (hero, kategori, produk unggulan)
+- [x] Shop dengan filter kategori
+- [x] Detail produk (galeri, pilih varian/ukuran, stok)
+- [x] Keranjang belanja
+- [x] Checkout via server action + halaman sukses pesanan
+- [x] Dark/light theme (default ikut system)
+- [x] Multi-bahasa EN/ID (cookie, default EN global / ID untuk pengunjung Indonesia)
+- [x] About Us + form keluhan via WhatsApp
+- [x] Navigasi: Home/Shop/About Us, nav auto-hide saat scroll, badge cart di icon
+
+### Admin
+- [x] Login admin (Supabase Auth) + proteksi `/admin` via proxy
+- [x] Dashboard ringkasan
+- [x] CRUD produk + upload foto drag-n-drop ke Storage
+- [x] Kelola varian & stok
+- [x] Daftar pesanan + ubah status
+- [x] Pengaturan toko (nama, WhatsApp, rekening)
+
+### Data demo
+- [x] 5 kategori + 12 produk contoh dengan foto & varian
+
 ## Sebelum dijual / go-live
 
 ### Keamanan
