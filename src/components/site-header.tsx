@@ -2,9 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CartButton } from "@/components/cart-button";
 import { HideOnScroll } from "@/components/hide-on-scroll";
-import { LanguageToggle } from "@/components/language-toggle";
 import { LinkPending } from "@/components/link-pending";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { getDictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
 import { getSettings } from "@/lib/queries";
@@ -51,8 +49,6 @@ export async function SiteHeader() {
           </nav>
 
           <div className="ml-auto flex items-center gap-3">
-            <LanguageToggle />
-            <ThemeToggle />
             <CartButton />
           </div>
         </div>
