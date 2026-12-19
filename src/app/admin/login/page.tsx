@@ -2,10 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useLocale } from "@/components/providers";
+import { getDictionary } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/client";
 
 export default function AdminLoginPage() {
   const router = useRouter();
+  const locale = useLocale();
+  const t = getDictionary(locale);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -23,7 +27,7 @@ export default function AdminLoginPage() {
     });
 
     if (error) {
-      setError("Email atau password salah.");
+      setError(t.adminLogin.invalid);
       setLoading(false);
       return;
     }
@@ -34,15 +38,13 @@ export default function AdminLoginPage() {
 
   return (
     <div className="mx-auto flex max-w-sm flex-col px-4 py-24">
-      <h1 className="font-serif text-3xl">Admin Login</h1>
-      <p className="mt-2 text-sm text-muted">
-        Masuk untuk mengelola produk dan pesanan.
-      </p>
+      <h1 className="font-serif text-3xl">{t.adminLogin.title}</h1>
+      <p className="mt-2 text-sm text-muted">{t.adminLogin.desc}</p>
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-4">
         <label className="block">
           <span className="mb-1 block text-xs uppercase tracking-widest text-muted">
-            Email
+            {t.adminLogin.email}
           </span>
           <input
             type="email"
@@ -55,7 +57,7 @@ export default function AdminLoginPage() {
 
         <label className="block">
           <span className="mb-1 block text-xs uppercase tracking-widest text-muted">
-            Password
+            {t.adminLogin.password}
           </span>
           <input
             type="password"
@@ -73,7 +75,7 @@ export default function AdminLoginPage() {
           disabled={loading}
           className="w-full bg-foreground py-3 text-sm uppercase tracking-widest text-background transition-opacity hover:opacity-80 disabled:opacity-40"
         >
-          {loading ? "Masuk..." : "Masuk"}
+          {loading ? t.adminLogin.loading : t.adminLogin.submit}
         </button>
       </form>
     </div>

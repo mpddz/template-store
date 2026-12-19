@@ -10,14 +10,22 @@ export type CheckoutInput = {
   note?: string;
 };
 
+export type CheckoutErrorCode =
+  | "cart_empty"
+  | "fields_required"
+  | "invalid_item"
+  | "insufficient_stock"
+  | "order_failed"
+  | "items_failed";
+
 export type CheckoutResult =
   | { ok: true; orderNumber: string }
-  | { ok: false; error: string };
+  | { ok: false; code: CheckoutErrorCode; name?: string; stock?: number };
 
 export async function createOrder(input: CheckoutInput): Promise<CheckoutResult> {
-  if (input.items.length === 0) return { ok: false, error: "Keranjang kosong." };
+  if (input.items.length === 0) return { ok: false, code: "cart_empty" };
   if (!input.name.trim() || !input.phone.trim() || !input.address.trim()) {
-    return { ok: false, error: "Lengkapi nama, nomor HP, dan alamat." };
+    return { ok: false, code: "fields_required" };
   }
 
   const supabase = await createClient();
@@ -45,12 +53,14 @@ export async function createOrder(input: CheckoutInput): Promise<CheckoutResult>
     } | null;
 
     if (!variant || !product) {
-      return { ok: false, error: "Ada produk yang tidak valid di keranjang." };
+      return { ok: false, code: "invalid_item" };
     }
     if (variant.stock < item.qty) {
       return {
         ok: false,
-        error: `Stok ${product.name} tidak cukup (tersisa ${variant.stock}).`,
+        code: "insufficient_stock",
+        name: product.name,
+        stock: variant.stock,
       };
     }
 
@@ -81,7 +91,7 @@ export async function createOrder(input: CheckoutInput): Promise<CheckoutResult>
   });
 
   if (orderError) {
-    return { ok: false, error: "Gagal membuat pesanan. Coba lagi." };
+    return { ok: false, code: "order_failed" };
   }
 
   const { error: itemsError } = await supabase
@@ -89,7 +99,7 @@ export async function createOrder(input: CheckoutInput): Promise<CheckoutResult>
     .insert(rows.map((row) => ({ ...row, order_id: orderId })));
 
   if (itemsError) {
-    return { ok: false, error: "Gagal menyimpan item pesanan." };
+    return { ok: false, code: "items_failed" };
   }
 
   return { ok: true, orderNumber };

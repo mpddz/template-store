@@ -1,11 +1,23 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #faf8f5;
   --foreground: #1c1a17;
   --muted: #7a746c;
   --line: #e6e1da;
   --accent: #a4452b;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #121110;
+  --foreground: #ece7e0;
+  --muted: #9a938a;
+  --line: #2a2724;
+  --accent: #d97a5c;
+  color-scheme: dark;
 }
 
 @theme {

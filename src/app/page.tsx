@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
+import { getDictionary } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n/server";
 import { getCategories, getProducts } from "@/lib/queries";
 
 export default async function Home() {
-  const [products, categories] = await Promise.all([
+  const [products, categories, locale] = await Promise.all([
     getProducts(),
     getCategories(),
+    getLocale(),
   ]);
+  const t = getDictionary(locale);
   const featured = products.slice(0, 4);
 
   return (
@@ -15,20 +19,17 @@ export default async function Home() {
       <section className="border-b border-line">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-24 text-center sm:px-6 sm:py-32">
           <p className="text-xs uppercase tracking-[0.3em] text-muted">
-            Koleksi Terbaru
+            {t.home.heroTag}
           </p>
           <h1 className="max-w-2xl font-serif text-4xl leading-tight sm:text-6xl">
-            Pakaian yang dibuat dengan hati, dikirim ke pintumu.
+            {t.home.heroTitle}
           </h1>
-          <p className="max-w-xl text-muted">
-            Konveksi lokal dengan bahan pilihan. Temukan koleksi terbaru dan
-            pesan langsung dari rumah.
-          </p>
+          <p className="max-w-xl text-muted">{t.home.heroDesc}</p>
           <Link
             href="/shop"
             className="mt-2 bg-foreground px-8 py-3 text-sm uppercase tracking-widest text-background transition-opacity hover:opacity-80"
           >
-            Belanja Sekarang
+            {t.home.shopNow}
           </Link>
         </div>
       </section>
@@ -53,12 +54,12 @@ export default async function Home() {
       {/* Produk unggulan */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="mb-8 flex items-end justify-between">
-          <h2 className="font-serif text-3xl">Unggulan</h2>
+          <h2 className="font-serif text-3xl">{t.home.featured}</h2>
           <Link
             href="/shop"
             className="text-sm uppercase tracking-widest text-muted hover:text-foreground"
           >
-            Lihat semua
+            {t.home.seeAll}
           </Link>
         </div>
 
@@ -69,20 +70,15 @@ export default async function Home() {
             ))}
           </div>
         ) : (
-          <p className="text-muted">
-            Belum ada produk. Tambahkan produk dari admin panel.
-          </p>
+          <p className="text-muted">{t.home.noProducts}</p>
         )}
       </section>
 
       {/* Tentang */}
       <section id="about" className="border-t border-line bg-line/20">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-20 text-center sm:px-6">
-          <h2 className="font-serif text-3xl">Dibuat Lokal</h2>
-          <p className="max-w-xl text-muted">
-            Setiap potong pakaian dijahit oleh pengrajin lokal. Kami percaya
-            kualitas bukan soal harga, tapi soal ketelitian.
-          </p>
+          <h2 className="font-serif text-3xl">{t.home.aboutTitle}</h2>
+          <p className="max-w-xl text-muted">{t.home.aboutDesc}</p>
         </div>
       </section>
     </div>

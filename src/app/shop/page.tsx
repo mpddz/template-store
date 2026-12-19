@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
+import { getDictionary } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n/server";
 import { getCategories, getProducts } from "@/lib/queries";
 
 export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
@@ -7,14 +9,16 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   const category =
     typeof params.category === "string" ? params.category : undefined;
 
-  const [products, categories] = await Promise.all([
+  const [products, categories, locale] = await Promise.all([
     getProducts(category),
     getCategories(),
+    getLocale(),
   ]);
+  const t = getDictionary(locale);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <h1 className="font-serif text-4xl">Shop</h1>
+      <h1 className="font-serif text-4xl">{t.shop.title}</h1>
 
       <div className="mt-6 flex flex-wrap gap-2">
         <Link
@@ -25,7 +29,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
               : "border-line text-muted hover:border-foreground hover:text-foreground"
           }`}
         >
-          Semua
+          {t.shop.all}
         </Link>
         {categories.map((c) => (
           <Link
@@ -49,9 +53,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
           ))}
         </div>
       ) : (
-        <p className="mt-10 text-muted">
-          Tidak ada produk di kategori ini.
-        </p>
+        <p className="mt-10 text-muted">{t.shop.empty}</p>
       )}
     </div>
   );

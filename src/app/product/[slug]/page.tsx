@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
+import { getDictionary } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n/server";
 import { getProductBySlug } from "@/lib/queries";
 import { formatIDR } from "@/lib/types";
 
@@ -8,8 +10,12 @@ export default async function ProductPage({
   params,
 }: PageProps<"/product/[slug]">) {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const [product, locale] = await Promise.all([
+    getProductBySlug(slug),
+    getLocale(),
+  ]);
   if (!product) notFound();
+  const t = getDictionary(locale);
 
   const images = [...product.product_images].sort(
     (a, b) => a.sort_order - b.sort_order,
@@ -31,7 +37,7 @@ export default async function ProductPage({
             />
           ) : (
             <div className="flex h-full items-center justify-center text-muted">
-              No image
+              {t.product.noImage}
             </div>
           )}
         </div>
@@ -59,7 +65,7 @@ export default async function ProductPage({
       <div className="flex flex-col gap-6 lg:pt-6">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-muted">
-            {product.categories?.name ?? "Koleksi"}
+            {product.categories?.name ?? t.product.collection}
           </p>
           <h1 className="mt-2 font-serif text-4xl">{product.name}</h1>
           <p className="mt-3 text-2xl">{formatIDR(product.price)}</p>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { useLocale } from "@/components/providers";
 import {
   cartTotal,
   getCartServerSnapshot,
@@ -11,9 +12,12 @@ import {
   subscribeCart,
   updateQty,
 } from "@/lib/cart";
+import { getDictionary } from "@/lib/i18n";
 import { formatIDR } from "@/lib/types";
 
 export default function CartPage() {
+  const locale = useLocale();
+  const t = getDictionary(locale);
   const items = useSyncExternalStore(
     subscribeCart,
     getCartSnapshot,
@@ -23,13 +27,13 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-24 text-center sm:px-6">
-        <h1 className="font-serif text-4xl">Keranjang Kosong</h1>
-        <p className="text-muted">Belum ada produk di keranjangmu.</p>
+        <h1 className="font-serif text-4xl">{t.cart.emptyTitle}</h1>
+        <p className="text-muted">{t.cart.emptyDesc}</p>
         <Link
           href="/shop"
           className="mt-2 bg-foreground px-6 py-3 text-sm uppercase tracking-widest text-background hover:opacity-80"
         >
-          Mulai Belanja
+          {t.cart.start}
         </Link>
       </div>
     );
@@ -39,7 +43,7 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="font-serif text-4xl">Keranjang</h1>
+      <h1 className="font-serif text-4xl">{t.cart.title}</h1>
 
       <div className="mt-8 divide-y divide-line border-y border-line">
         {items.map((item) => (
@@ -66,7 +70,7 @@ export default function CartPage() {
                 </Link>
                 <p className="text-sm text-muted">
                   {[item.size, item.color].filter(Boolean).join(" / ") ||
-                    "Default"}
+                    t.product.defaultVariant}
                 </p>
               </div>
 
@@ -94,7 +98,7 @@ export default function CartPage() {
                     onClick={() => removeFromCart(item.variantId)}
                     className="text-xs uppercase tracking-widest text-muted hover:text-accent"
                   >
-                    Hapus
+                    {t.cart.remove}
                   </button>
                 </div>
               </div>
@@ -105,7 +109,7 @@ export default function CartPage() {
 
       <div className="mt-6 flex items-center justify-between">
         <span className="text-sm uppercase tracking-widest text-muted">
-          Subtotal
+          {t.cart.subtotal}
         </span>
         <span className="text-xl">{formatIDR(total)}</span>
       </div>
@@ -114,7 +118,7 @@ export default function CartPage() {
         href="/checkout"
         className="mt-6 block bg-foreground py-3 text-center text-sm uppercase tracking-widest text-background hover:opacity-80"
       >
-        Lanjut ke Checkout
+        {t.cart.checkout}
       </Link>
     </div>
   );

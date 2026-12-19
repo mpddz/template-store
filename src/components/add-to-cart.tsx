@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "@/components/providers";
 import { addToCart } from "@/lib/cart";
+import { getDictionary } from "@/lib/i18n";
 import { formatIDR, type ProductVariant } from "@/lib/types";
 
 type Props = {
@@ -16,6 +18,9 @@ type Props = {
 };
 
 export function AddToCart({ product, variants }: Props) {
+  const locale = useLocale();
+  const t = getDictionary(locale);
+
   const [selected, setSelected] = useState<string | null>(
     variants.find((v) => v.stock > 0)?.id ?? null,
   );
@@ -46,11 +51,13 @@ export function AddToCart({ product, variants }: Props) {
       {variants.length > 0 && (
         <div>
           <p className="mb-2 text-xs uppercase tracking-widest text-muted">
-            Ukuran
+            {t.product.size}
           </p>
           <div className="flex flex-wrap gap-2">
             {variants.map((v) => {
-              const label = [v.size, v.color].filter(Boolean).join(" / ");
+              const label =
+                [v.size, v.color].filter(Boolean).join(" / ") ||
+                t.product.defaultVariant;
               const disabled = v.stock === 0;
               return (
                 <button
@@ -63,14 +70,14 @@ export function AddToCart({ product, variants }: Props) {
                       : "border-line text-muted hover:border-foreground hover:text-foreground"
                   } ${disabled ? "cursor-not-allowed line-through opacity-40" : ""}`}
                 >
-                  {label || "Default"}
+                  {label}
                 </button>
               );
             })}
           </div>
           {variant && (
             <p className="mt-2 text-xs text-muted">
-              Stok tersedia: {variant.stock}
+              {t.product.stockLabel(variant.stock)}
             </p>
           )}
         </div>
@@ -81,7 +88,7 @@ export function AddToCart({ product, variants }: Props) {
           <button
             className="px-3 py-2 text-muted hover:text-foreground"
             onClick={() => setQty((q) => Math.max(1, q - 1))}
-            aria-label="Kurangi"
+            aria-label={t.addToCart.decrease}
           >
             −
           </button>
@@ -89,11 +96,9 @@ export function AddToCart({ product, variants }: Props) {
           <button
             className="px-3 py-2 text-muted hover:text-foreground"
             onClick={() =>
-              setQty((q) =>
-                variant ? Math.min(q + 1, variant.stock) : q + 1,
-              )
+              setQty((q) => (variant ? Math.min(q + 1, variant.stock) : q + 1))
             }
-            aria-label="Tambah"
+            aria-label={t.addToCart.increase}
           >
             +
           </button>
@@ -105,10 +110,10 @@ export function AddToCart({ product, variants }: Props) {
           className="flex-1 bg-foreground px-6 py-3 text-sm uppercase tracking-widest text-background transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {added
-            ? "Ditambahkan ✓"
+            ? t.addToCart.added
             : variant
-              ? `Tambah ke Keranjang - ${formatIDR(product.price * qty)}`
-              : "Habis"}
+              ? `${t.addToCart.add} - ${formatIDR(product.price * qty)}`
+              : t.addToCart.outOfStock}
         </button>
       </div>
     </div>

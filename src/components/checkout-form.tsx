@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useSyncExternalStore, useState } from "react";
-import { createOrder } from "@/app/actions";
+import { createOrder, type CheckoutErrorCode } from "@/app/actions";
+import { useLocale } from "@/components/providers";
 import {
   cartTotal,
   clearCart,
@@ -10,10 +11,25 @@ import {
   getCartSnapshot,
   subscribeCart,
 } from "@/lib/cart";
+import { getDictionary } from "@/lib/i18n";
 import { formatIDR } from "@/lib/types";
+
+function errorMessage(
+  t: ReturnType<typeof getDictionary>,
+  code: CheckoutErrorCode,
+  name?: string,
+  stock?: number,
+) {
+  if (code === "insufficient_stock") {
+    return t.errors.insufficient_stock(name ?? "", stock ?? 0);
+  }
+  return t.errors[code];
+}
 
 export function CheckoutForm({ bankAccount }: { bankAccount: string | null }) {
   const router = useRouter();
+  const locale = useLocale();
+  const t = getDictionary(locale);
   const items = useSyncExternalStore(
     subscribeCart,
     getCartSnapshot,
@@ -40,7 +56,7 @@ export function CheckoutForm({ bankAccount }: { bankAccount: string | null }) {
     });
 
     if (!result.ok) {
-      setError(result.error);
+      setError(errorMessage(t, result.code, result.name, result.stock));
       setLoading(false);
       return;
     }
@@ -50,17 +66,20 @@ export function CheckoutForm({ bankAccount }: { bankAccount: string | null }) {
   }
 
   if (items.length === 0) {
-    return <p className="mt-8 text-muted">Keranjang kosong.</p>;
+    return <p className="mt-8 text-muted">{t.checkout.emptyCart}</p>;
   }
 
   const total = cartTotal(items);
 
   return (
-    <form onSubmit={handleSubmit} className="mt-8 grid gap-10 lg:grid-cols-[1fr_320px]">
+    <form
+      onSubmit={handleSubmit}
+      className="mt-8 grid gap-10 lg:grid-cols-[1fr_320px]"
+    >
       <div className="space-y-4">
         <label className="block">
           <span className="mb-1 block text-xs uppercase tracking-widest text-muted">
-            Nama Lengkap
+            {t.checkout.name}
           </span>
           <input
             required
@@ -72,7 +91,7 @@ export function CheckoutForm({ bankAccount }: { bankAccount: string | null }) {
 
         <label className="block">
           <span className="mb-1 block text-xs uppercase tracking-widest text-muted">
-            Nomor HP / WhatsApp
+            {t.checkout.phone}
           </span>
           <input
             required
@@ -85,7 +104,7 @@ export function CheckoutForm({ bankAccount }: { bankAccount: string | null }) {
 
         <label className="block">
           <span className="mb-1 block text-xs uppercase tracking-widest text-muted">
-            Alamat Pengiriman
+            {t.checkout.address}
           </span>
           <textarea
             required
@@ -98,7 +117,7 @@ export function CheckoutForm({ bankAccount }: { bankAccount: string | null }) {
 
         <label className="block">
           <span className="mb-1 block text-xs uppercase tracking-widest text-muted">
-            Catatan (opsional)
+            {t.checkout.note}
           </span>
           <input
             value={note}
@@ -109,7 +128,7 @@ export function CheckoutForm({ bankAccount }: { bankAccount: string | null }) {
       </div>
 
       <aside className="h-fit border border-line p-6">
-        <h2 className="font-serif text-xl">Ringkasan</h2>
+        <h2 className="font-serif text-xl">{t.checkout.summary}</h2>
         <ul className="mt-4 space-y-3 text-sm">
           {items.map((item) => (
             <li key={item.variantId} className="flex justify-between gap-3">
@@ -125,14 +144,14 @@ export function CheckoutForm({ bankAccount }: { bankAccount: string | null }) {
         </ul>
         <div className="mt-4 flex justify-between border-t border-line pt-4">
           <span className="text-sm uppercase tracking-widest text-muted">
-            Total
+            {t.checkout.total}
           </span>
           <span className="text-lg">{formatIDR(total)}</span>
         </div>
 
         {bankAccount && (
           <p className="mt-4 text-xs text-muted">
-            Pembayaran transfer ke: <br />
+            {t.checkout.transferTo} <br />
             <span className="text-foreground">{bankAccount}</span>
           </p>
         )}
@@ -144,7 +163,7 @@ export function CheckoutForm({ bankAccount }: { bankAccount: string | null }) {
           disabled={loading}
           className="mt-6 w-full bg-foreground py-3 text-sm uppercase tracking-widest text-background transition-opacity hover:opacity-80 disabled:opacity-40"
         >
-          {loading ? "Memproses..." : "Buat Pesanan"}
+          {loading ? t.checkout.processing : t.checkout.submit}
         </button>
       </aside>
     </form>

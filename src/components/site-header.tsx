@@ -1,10 +1,15 @@
 import Link from "next/link";
-import { LinkPending } from "@/components/link-pending";
-import { getSettings } from "@/lib/queries";
 import { CartButton } from "@/components/cart-button";
+import { LanguageToggle } from "@/components/language-toggle";
+import { LinkPending } from "@/components/link-pending";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { getDictionary } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n/server";
+import { getSettings } from "@/lib/queries";
 
 export async function SiteHeader() {
-  const settings = await getSettings();
+  const [settings, locale] = await Promise.all([getSettings(), getLocale()]);
+  const t = getDictionary(locale);
   const name = settings?.store_name ?? "Template Store";
 
   return (
@@ -16,18 +21,25 @@ export async function SiteHeader() {
 
         <nav className="hidden items-center gap-8 text-sm uppercase tracking-widest text-muted sm:flex">
           <Link href="/shop" className="transition-colors hover:text-foreground">
-            Shop
+            {t.nav.shop}
             <LinkPending variant="dot" />
           </Link>
-          <Link href="/#categories" className="transition-colors hover:text-foreground">
-            Kategori
+          <Link
+            href="/#categories"
+            className="transition-colors hover:text-foreground"
+          >
+            {t.nav.categories}
           </Link>
           <Link href="/#about" className="transition-colors hover:text-foreground">
-            Tentang
+            {t.nav.about}
           </Link>
         </nav>
 
-        <CartButton />
+        <div className="flex items-center gap-3">
+          <LanguageToggle />
+          <ThemeToggle />
+          <CartButton />
+        </div>
       </div>
     </header>
   );
