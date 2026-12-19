@@ -37,7 +37,7 @@
 - [ ] Matikan signup publik di Supabase Auth (Authentication -> Sign In / Providers -> Email)
 - [ ] Aktifkan CAPTCHA (Turnstile/hCaptcha) untuk auth
 - [ ] Aktifkan MFA (TOTP) untuk akun admin
-- [ ] Batasi `/admin` ke email admin tertentu di proxy (env `ADMIN_EMAILS`)
+- [x] Batasi `/admin` ke email admin tertentu di proxy (env `ADMIN_EMAILS`)
 - [ ] Rate limit / spam protection untuk insert pesanan (anon)
 
 ### Data & transaksi
@@ -48,10 +48,10 @@
 - [ ] Backup database Supabase
 
 ### Storefront & SEO
-- [ ] Status HTTP 404 yang benar untuk produk tidak ditemukan
-- [ ] Metadata per produk (title, description, OG image)
-- [ ] Halaman not-found dan error yang didesain
-- [ ] Sitemap & robots.txt
+- [x] Status HTTP 404 yang benar untuk produk tidak ditemukan
+- [x] Metadata per produk (title, description, OG image)
+- [x] Halaman not-found dan error yang didesain
+- [x] Sitemap & robots.txt
 
 ### Deployment & jual
 - [ ] Deploy ke Vercel + domain

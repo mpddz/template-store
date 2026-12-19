@@ -36,7 +36,16 @@ export async function proxy(request: NextRequest) {
   const isAdminArea = pathname.startsWith("/admin");
   const isLoginPage = pathname === "/admin/login";
 
-  if (isAdminArea && !isLoginPage && !user) {
+  // Optional allowlist: only these emails may enter /admin (env ADMIN_EMAILS)
+  const adminEmails = (process.env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+  const emailAllowed =
+    adminEmails.length === 0 ||
+    (!!user?.email && adminEmails.includes(user.email.toLowerCase()));
+
+  if (isAdminArea && !isLoginPage && (!user || !emailAllowed)) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/admin/login";
     return NextResponse.redirect(redirectUrl);

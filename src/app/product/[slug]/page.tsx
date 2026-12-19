@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
@@ -5,6 +6,28 @@ import { categoryName, getDictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
 import { getProductBySlug } from "@/lib/queries";
 import { formatIDR } from "@/lib/types";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/product/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+  if (!product) return { title: "Produk tidak ditemukan" };
+
+  const image = [...product.product_images].sort(
+    (a, b) => a.sort_order - b.sort_order,
+  )[0]?.url;
+
+  return {
+    title: product.name,
+    description: product.description ?? undefined,
+    openGraph: {
+      title: product.name,
+      description: product.description ?? undefined,
+      images: image ? [{ url: image }] : undefined,
+    },
+  };
+}
 
 export default async function ProductPage({
   params,
