@@ -37,7 +37,7 @@ export default async function Home() {
 
       {/* Kategori */}
       {categories.length > 0 && (
-        <section id="categories" className="border-b border-line">
+        <section id="categories" className="scroll-mt-20 border-b border-line">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-3 px-4 py-8 sm:px-6">
             {categories.map((category) => (
               <Link
@@ -77,7 +77,7 @@ export default async function Home() {
       </section>
 
       {/* Tentang */}
-      <section id="about" className="border-t border-line bg-line/20">
+      <section id="about" className="scroll-mt-20 border-t border-line bg-line/20">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-20 text-center sm:px-6">
           <h2 className="font-serif text-3xl">{t.home.aboutTitle}</h2>
           <p className="max-w-xl text-muted">{t.home.aboutDesc}</p>
