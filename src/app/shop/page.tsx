@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkPending } from "@/components/link-pending";
 import { ProductCard } from "@/components/product-card";
 import { getDictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
@@ -30,6 +31,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
           }`}
         >
           {t.shop.all}
+          <LinkPending variant="dot" />
         </Link>
         {categories.map((c) => (
           <Link
@@ -42,6 +44,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
             }`}
           >
             {c.name}
+            <LinkPending variant="dot" />
           </Link>
         ))}
       </div>

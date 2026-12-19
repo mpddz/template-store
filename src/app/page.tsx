@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkPending } from "@/components/link-pending";
 import { ProductCard } from "@/components/product-card";
 import { getDictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
@@ -45,6 +46,7 @@ export default async function Home() {
                 className="border border-line px-5 py-2 text-sm uppercase tracking-widest text-muted transition-colors hover:border-foreground hover:text-foreground"
               >
                 {category.name}
+                <LinkPending variant="dot" />
               </Link>
             ))}
           </div>
