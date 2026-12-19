@@ -1,8 +1,9 @@
 const id = {
   nav: {
+    home: "Beranda",
     shop: "Shop",
     categories: "Kategori",
-    about: "Tentang",
+    about: "Tentang Kami",
     cart: "Keranjang",
   },
   footer: {
@@ -84,8 +85,15 @@ const id = {
     invalid: "Email atau password salah.",
   },
   about: {
-    title: "Tentang",
+    title: "Tentang Kami",
     tagline: "Ikuti kami di media sosial.",
+    contactTitle: "Hubungi Kami",
+    contactDesc:
+      "Ada pertanyaan, keluhan, atau ingin pesan khusus? Tulis pesanmu di sini.",
+    name: "Nama",
+    message: "Pesan / Keluhan",
+    send: "Kirim via WhatsApp",
+    noWa: "Nomor WhatsApp toko belum diatur.",
   },
   errors: {
     cart_empty: "Keranjang kosong.",
@@ -102,9 +110,10 @@ export type Dictionary = typeof id;
 
 const en: Dictionary = {
   nav: {
+    home: "Home",
     shop: "Shop",
     categories: "Categories",
-    about: "About",
+    about: "About Us",
     cart: "Cart",
   },
   footer: {
@@ -186,8 +195,15 @@ const en: Dictionary = {
     invalid: "Wrong email or password.",
   },
   about: {
-    title: "About",
+    title: "About Us",
     tagline: "Follow us on social media.",
+    contactTitle: "Contact Us",
+    contactDesc:
+      "Questions, complaints, or a custom order? Write your message here.",
+    name: "Name",
+    message: "Message / Complaint",
+    send: "Send via WhatsApp",
+    noWa: "The store WhatsApp number is not set yet.",
   },
   errors: {
     cart_empty: "Your cart is empty.",

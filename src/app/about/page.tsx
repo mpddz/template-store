@@ -1,3 +1,4 @@
+import { ContactForm } from "@/components/contact-form";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -43,6 +44,12 @@ export default async function AboutPage() {
             <Icon className="h-7 w-7" />
           </a>
         ))}
+      </div>
+
+      <div className="mt-16 w-full max-w-md border border-line p-8">
+        <h2 className="font-serif text-2xl">{t.about.contactTitle}</h2>
+        <p className="mt-2 text-sm text-muted">{t.about.contactDesc}</p>
+        <ContactForm whatsapp={settings?.whatsapp ?? null} />
       </div>
     </div>
   );

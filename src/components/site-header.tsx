@@ -22,6 +22,10 @@ export async function SiteHeader() {
           </Link>
 
           <nav className="hidden items-center gap-8 text-sm uppercase tracking-widest text-muted sm:flex">
+            <Link href="/" className="transition-colors hover:text-foreground">
+              {t.nav.home}
+              <LinkPending variant="dot" />
+            </Link>
             <Link
               href="/shop"
               className="transition-colors hover:text-foreground"
