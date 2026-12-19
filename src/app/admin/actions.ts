@@ -243,16 +243,22 @@ export async function updateSettings(
   formData: FormData,
 ): Promise<FormState> {
   const supabase = await createClient();
+  const social = (network: string) => {
+    const enabled = formData.get(`${network}_enabled`) === "on";
+    const url = String(formData.get(`${network}_url`) ?? "").trim();
+    return enabled && url ? url : null;
+  };
+
   const { error } = await supabase
     .from("settings")
     .update({
       store_name: String(formData.get("store_name") ?? "").trim() || "My Store",
       whatsapp: String(formData.get("whatsapp") ?? "").trim() || null,
       bank_account: String(formData.get("bank_account") ?? "").trim() || null,
-      instagram_url: String(formData.get("instagram_url") ?? "").trim() || null,
-      tiktok_url: String(formData.get("tiktok_url") ?? "").trim() || null,
-      facebook_url: String(formData.get("facebook_url") ?? "").trim() || null,
-      youtube_url: String(formData.get("youtube_url") ?? "").trim() || null,
+      instagram_url: social("instagram"),
+      tiktok_url: social("tiktok"),
+      facebook_url: social("facebook"),
+      youtube_url: social("youtube"),
       updated_at: new Date().toISOString(),
     })
     .eq("id", 1);

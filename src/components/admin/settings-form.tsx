@@ -54,50 +54,77 @@ export function SettingsForm({ settings }: { settings: Settings }) {
       </label>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block">
-          <span className="mb-1 block text-xs uppercase tracking-widest text-muted">
-            Instagram URL
-          </span>
+        <div className="space-y-1">
+          <label className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted">
+            <input
+              type="checkbox"
+              name="instagram_enabled"
+              defaultChecked={!!settings?.instagram_url}
+              className="accent-foreground"
+            />
+            Tampilkan Instagram
+          </label>
           <input
             name="instagram_url"
             placeholder="https://instagram.com/..."
             defaultValue={settings?.instagram_url ?? ""}
             className="w-full border border-line bg-transparent px-4 py-3 outline-none focus:border-foreground"
           />
-        </label>
-        <label className="block">
-          <span className="mb-1 block text-xs uppercase tracking-widest text-muted">
-            TikTok URL
-          </span>
+        </div>
+
+        <div className="space-y-1">
+          <label className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted">
+            <input
+              type="checkbox"
+              name="tiktok_enabled"
+              defaultChecked={!!settings?.tiktok_url}
+              className="accent-foreground"
+            />
+            Tampilkan TikTok
+          </label>
           <input
             name="tiktok_url"
             placeholder="https://tiktok.com/@..."
             defaultValue={settings?.tiktok_url ?? ""}
             className="w-full border border-line bg-transparent px-4 py-3 outline-none focus:border-foreground"
           />
-        </label>
-        <label className="block">
-          <span className="mb-1 block text-xs uppercase tracking-widest text-muted">
-            Facebook URL
-          </span>
+        </div>
+
+        <div className="space-y-1">
+          <label className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted">
+            <input
+              type="checkbox"
+              name="facebook_enabled"
+              defaultChecked={!!settings?.facebook_url}
+              className="accent-foreground"
+            />
+            Tampilkan Facebook
+          </label>
           <input
             name="facebook_url"
             placeholder="https://facebook.com/..."
             defaultValue={settings?.facebook_url ?? ""}
             className="w-full border border-line bg-transparent px-4 py-3 outline-none focus:border-foreground"
           />
-        </label>
-        <label className="block">
-          <span className="mb-1 block text-xs uppercase tracking-widest text-muted">
-            YouTube URL
-          </span>
+        </div>
+
+        <div className="space-y-1">
+          <label className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted">
+            <input
+              type="checkbox"
+              name="youtube_enabled"
+              defaultChecked={!!settings?.youtube_url}
+              className="accent-foreground"
+            />
+            Tampilkan YouTube
+          </label>
           <input
             name="youtube_url"
             placeholder="https://youtube.com/@..."
             defaultValue={settings?.youtube_url ?? ""}
             className="w-full border border-line bg-transparent px-4 py-3 outline-none focus:border-foreground"
           />
-        </label>
+        </div>
       </div>
 
       {state?.error && <p className="text-sm text-accent">{state.error}</p>}
