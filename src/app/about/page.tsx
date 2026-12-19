@@ -9,22 +9,25 @@ import {
 import { getDictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
 import { getSettings } from "@/lib/queries";
+import { socialUrl } from "@/lib/social";
 
 export default async function AboutPage() {
   const [locale, settings] = await Promise.all([getLocale(), getSettings()]);
   const t = getDictionary(locale);
 
   const socials = [
-    { name: "Instagram", href: settings?.instagram_url ?? "#", Icon: InstagramIcon },
-    { name: "TikTok", href: settings?.tiktok_url ?? "#", Icon: TikTokIcon },
-    { name: "Facebook", href: settings?.facebook_url ?? "#", Icon: FacebookIcon },
-    { name: "YouTube", href: settings?.youtube_url ?? "#", Icon: YoutubeIcon },
+    { name: "Instagram", href: socialUrl("instagram", settings?.instagram_url), Icon: InstagramIcon },
+    { name: "TikTok", href: socialUrl("tiktok", settings?.tiktok_url), Icon: TikTokIcon },
+    { name: "Facebook", href: socialUrl("facebook", settings?.facebook_url), Icon: FacebookIcon },
+    { name: "YouTube", href: socialUrl("youtube", settings?.youtube_url), Icon: YoutubeIcon },
     {
       name: "WhatsApp",
-      href: settings?.whatsapp ? `https://wa.me/${settings.whatsapp}` : "#",
+      href: settings?.whatsapp ? `https://wa.me/${settings.whatsapp}` : null,
       Icon: WhatsAppIcon,
     },
-  ].filter((social) => social.href !== "#");
+  ].filter(
+    (social): social is typeof social & { href: string } => social.href !== null,
+  );
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col items-center px-4 py-24 text-center sm:px-6">
@@ -37,8 +40,8 @@ export default async function AboutPage() {
             key={name}
             href={href}
             aria-label={name}
-            target={href === "#" ? undefined : "_blank"}
-            rel={href === "#" ? undefined : "noreferrer"}
+            target="_blank"
+            rel="noreferrer"
             className="text-muted transition-colors hover:text-foreground"
           >
             <Icon className="h-7 w-7" />

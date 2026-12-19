@@ -66,7 +66,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           </label>
           <input
             name="instagram_url"
-            placeholder="https://instagram.com/..."
+            placeholder="@username"
             defaultValue={settings?.instagram_url ?? ""}
             className="w-full border border-line bg-transparent px-4 py-3 outline-none focus:border-foreground"
           />
@@ -84,7 +84,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           </label>
           <input
             name="tiktok_url"
-            placeholder="https://tiktok.com/@..."
+            placeholder="@username"
             defaultValue={settings?.tiktok_url ?? ""}
             className="w-full border border-line bg-transparent px-4 py-3 outline-none focus:border-foreground"
           />
@@ -102,7 +102,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           </label>
           <input
             name="facebook_url"
-            placeholder="https://facebook.com/..."
+            placeholder="@username"
             defaultValue={settings?.facebook_url ?? ""}
             className="w-full border border-line bg-transparent px-4 py-3 outline-none focus:border-foreground"
           />
@@ -120,7 +120,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           </label>
           <input
             name="youtube_url"
-            placeholder="https://youtube.com/@..."
+            placeholder="@username"
             defaultValue={settings?.youtube_url ?? ""}
             className="w-full border border-line bg-transparent px-4 py-3 outline-none focus:border-foreground"
           />
