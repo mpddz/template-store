@@ -249,6 +249,10 @@ export async function updateSettings(
       store_name: String(formData.get("store_name") ?? "").trim() || "My Store",
       whatsapp: String(formData.get("whatsapp") ?? "").trim() || null,
       bank_account: String(formData.get("bank_account") ?? "").trim() || null,
+      instagram_url: String(formData.get("instagram_url") ?? "").trim() || null,
+      tiktok_url: String(formData.get("tiktok_url") ?? "").trim() || null,
+      facebook_url: String(formData.get("facebook_url") ?? "").trim() || null,
+      youtube_url: String(formData.get("youtube_url") ?? "").trim() || null,
       updated_at: new Date().toISOString(),
     })
     .eq("id", 1);
@@ -257,4 +261,54 @@ export async function updateSettings(
 
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Store logo
+// ---------------------------------------------------------------------------
+
+export async function uploadLogo(formData: FormData): Promise<void> {
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) return;
+
+  const supabase = await createClient();
+  const { data: current } = await supabase
+    .from("settings")
+    .select("logo_url")
+    .eq("id", 1)
+    .maybeSingle();
+
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "png";
+  const path = `brand/logo-${Date.now()}.${ext}`;
+
+  const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
+    contentType: file.type || undefined,
+  });
+  if (error) return;
+
+  const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
+  await supabase
+    .from("settings")
+    .update({ logo_url: data.publicUrl, updated_at: new Date().toISOString() })
+    .eq("id", 1);
+
+  const oldPath = current?.logo_url ? storagePath(current.logo_url) : null;
+  if (oldPath) await supabase.storage.from(BUCKET).remove([oldPath]);
+
+  revalidatePath("/", "layout");
+}
+
+export async function deleteLogo(): Promise<void> {
+  const supabase = await createClient();
+  const { data: current } = await supabase
+    .from("settings")
+    .select("logo_url")
+    .eq("id", 1)
+    .maybeSingle();
+
+  const path = current?.logo_url ? storagePath(current.logo_url) : null;
+  if (path) await supabase.storage.from(BUCKET).remove([path]);
+
+  await supabase.from("settings").update({ logo_url: null }).eq("id", 1);
+  revalidatePath("/", "layout");
 }

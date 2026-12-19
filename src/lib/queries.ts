@@ -8,7 +8,7 @@ export async function getSettings(): Promise<StoreSettings | null> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("settings")
-    .select("store_name, logo_url, whatsapp, bank_account")
+    .select("*")
     .eq("id", 1)
     .maybeSingle();
   return data;

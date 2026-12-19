@@ -15,10 +15,10 @@ export default async function AboutPage() {
   const t = getDictionary(locale);
 
   const socials = [
-    { name: "Instagram", href: "#", Icon: InstagramIcon },
-    { name: "TikTok", href: "#", Icon: TikTokIcon },
-    { name: "Facebook", href: "#", Icon: FacebookIcon },
-    { name: "YouTube", href: "#", Icon: YoutubeIcon },
+    { name: "Instagram", href: settings?.instagram_url ?? "#", Icon: InstagramIcon },
+    { name: "TikTok", href: settings?.tiktok_url ?? "#", Icon: TikTokIcon },
+    { name: "Facebook", href: settings?.facebook_url ?? "#", Icon: FacebookIcon },
+    { name: "YouTube", href: settings?.youtube_url ?? "#", Icon: YoutubeIcon },
     {
       name: "WhatsApp",
       href: settings?.whatsapp ? `https://wa.me/${settings.whatsapp}` : "#",
