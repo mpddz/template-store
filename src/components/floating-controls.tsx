@@ -80,7 +80,7 @@ export function FloatingControls() {
       {open && (
         <>
           <div className="fixed inset-0" onClick={() => setOpen(false)} />
-          <div className="relative w-48 rounded-xl border border-line bg-background p-3 shadow-lg">
+          <div className="relative w-48 rounded-xl border border-line bg-surface p-3 shadow-xl">
             <p className="text-[10px] uppercase tracking-widest text-muted">
               Theme
             </p>
@@ -123,7 +123,7 @@ export function FloatingControls() {
       <button
         onClick={toggleOpen}
         aria-label="Pengaturan tampilan"
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-background/90 text-muted shadow-md backdrop-blur transition-colors hover:text-foreground"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface/95 text-muted shadow-md backdrop-blur transition-colors hover:text-foreground"
       >
         <GearIcon className="h-5 w-5" />
       </button>

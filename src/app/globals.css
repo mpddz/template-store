@@ -3,11 +3,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #faf8f5;
+  --background: #f1ece4;
   --foreground: #1c1a17;
   --muted: #7a746c;
-  --line: #e6e1da;
+  --line: #ddd6cb;
   --accent: #a4452b;
+  --surface: #ffffff;
   color-scheme: light;
 }
 
@@ -17,6 +18,7 @@
   --muted: #9a938a;
   --line: #2a2724;
   --accent: #d97a5c;
+  --surface: #1e1b18;
   color-scheme: dark;
 }
 
@@ -26,6 +28,7 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-surface: var(--surface);
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-playfair);
 }
