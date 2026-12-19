@@ -16,12 +16,12 @@ export async function SiteHeader() {
   return (
     <HideOnScroll>
       <header className="border-b border-line bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:grid sm:grid-cols-3 sm:px-6">
-          <Link href="/" className="font-serif text-xl tracking-wide sm:justify-self-start">
+        <div className="relative mx-auto flex h-16 max-w-6xl items-center px-4 sm:px-6">
+          <Link href="/" className="font-serif text-xl tracking-wide">
             {name}
           </Link>
 
-          <nav className="hidden items-center gap-8 text-sm uppercase tracking-widest text-muted sm:flex sm:justify-self-center">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 text-sm uppercase tracking-widest text-muted sm:flex">
             <Link href="/" className="transition-colors hover:text-foreground">
               {t.nav.home}
               <LinkPending variant="dot" />
@@ -39,7 +39,7 @@ export async function SiteHeader() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-3 sm:justify-self-end">
+          <div className="ml-auto flex items-center gap-3">
             <LanguageToggle />
             <ThemeToggle />
             <CartButton />
