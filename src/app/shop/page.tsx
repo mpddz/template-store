@@ -1,0 +1,58 @@
+import Link from "next/link";
+import { ProductCard } from "@/components/product-card";
+import { getCategories, getProducts } from "@/lib/queries";
+
+export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
+  const params = await searchParams;
+  const category =
+    typeof params.category === "string" ? params.category : undefined;
+
+  const [products, categories] = await Promise.all([
+    getProducts(category),
+    getCategories(),
+  ]);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <h1 className="font-serif text-4xl">Shop</h1>
+
+      <div className="mt-6 flex flex-wrap gap-2">
+        <Link
+          href="/shop"
+          className={`border px-4 py-2 text-sm uppercase tracking-widest transition-colors ${
+            !category
+              ? "border-foreground bg-foreground text-background"
+              : "border-line text-muted hover:border-foreground hover:text-foreground"
+          }`}
+        >
+          Semua
+        </Link>
+        {categories.map((c) => (
+          <Link
+            key={c.id}
+            href={`/shop?category=${c.slug}`}
+            className={`border px-4 py-2 text-sm uppercase tracking-widest transition-colors ${
+              category === c.slug
+                ? "border-foreground bg-foreground text-background"
+                : "border-line text-muted hover:border-foreground hover:text-foreground"
+            }`}
+          >
+            {c.name}
+          </Link>
+        ))}
+      </div>
+
+      {products.length > 0 ? (
+        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      ) : (
+        <p className="mt-10 text-muted">
+          Tidak ada produk di kategori ini.
+        </p>
+      )}
+    </div>
+  );
+}

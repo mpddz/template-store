@@ -1,69 +1,90 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ProductCard } from "@/components/product-card";
+import { getCategories, getProducts } from "@/lib/queries";
 
-export default function Home() {
+export default async function Home() {
+  const [products, categories] = await Promise.all([
+    getProducts(),
+    getCategories(),
+  ]);
+  const featured = products.slice(0, 4);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div>
+      {/* Hero */}
+      <section className="border-b border-line">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-24 text-center sm:px-6 sm:py-32">
+          <p className="text-xs uppercase tracking-[0.3em] text-muted">
+            Koleksi Terbaru
+          </p>
+          <h1 className="max-w-2xl font-serif text-4xl leading-tight sm:text-6xl">
+            Pakaian yang dibuat dengan hati, dikirim ke pintumu.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="max-w-xl text-muted">
+            Konveksi lokal dengan bahan pilihan. Temukan koleksi terbaru dan
+            pesan langsung dari rumah.
+          </p>
+          <Link
+            href="/shop"
+            className="mt-2 bg-foreground px-8 py-3 text-sm uppercase tracking-widest text-background transition-opacity hover:opacity-80"
+          >
+            Belanja Sekarang
+          </Link>
+        </div>
+      </section>
+
+      {/* Kategori */}
+      {categories.length > 0 && (
+        <section id="categories" className="border-b border-line">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-3 px-4 py-8 sm:px-6">
+            {categories.map((category) => (
+              <Link
+                key={category.id}
+                href={`/shop?category=${category.slug}`}
+                className="border border-line px-5 py-2 text-sm uppercase tracking-widest text-muted transition-colors hover:border-foreground hover:text-foreground"
+              >
+                {category.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Produk unggulan */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="mb-8 flex items-end justify-between">
+          <h2 className="font-serif text-3xl">Unggulan</h2>
+          <Link
+            href="/shop"
+            className="text-sm uppercase tracking-widest text-muted hover:text-foreground"
+          >
+            Lihat semua
+          </Link>
+        </div>
+
+        {featured.length > 0 ? (
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+            {featured.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <p className="text-muted">
+            Belum ada produk. Tambahkan produk dari admin panel.
+          </p>
+        )}
+      </section>
+
+      {/* Tentang */}
+      <section id="about" className="border-t border-line bg-line/20">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-20 text-center sm:px-6">
+          <h2 className="font-serif text-3xl">Dibuat Lokal</h2>
+          <p className="max-w-xl text-muted">
+            Setiap potong pakaian dijahit oleh pengrajin lokal. Kami percaya
+            kualitas bukan soal harga, tapi soal ketelitian.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
     </div>
   );
 }
