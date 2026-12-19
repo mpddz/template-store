@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkPending } from "@/components/link-pending";
 import { getSettings } from "@/lib/queries";
 import { CartButton } from "@/components/cart-button";
 
@@ -16,6 +17,7 @@ export async function SiteHeader() {
         <nav className="hidden items-center gap-8 text-sm uppercase tracking-widest text-muted sm:flex">
           <Link href="/shop" className="transition-colors hover:text-foreground">
             Shop
+            <LinkPending variant="dot" />
           </Link>
           <Link href="/#categories" className="transition-colors hover:text-foreground">
             Kategori

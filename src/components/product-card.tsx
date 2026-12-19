@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LinkPending } from "@/components/link-pending";
 import { formatIDR, type Product } from "@/lib/types";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -8,7 +9,7 @@ export function ProductCard({ product }: { product: Product }) {
   )[0];
 
   return (
-    <Link href={`/product/${product.slug}`} className="group block">
+    <Link href={`/product/${product.slug}`} className="group relative block">
       <div className="relative aspect-[4/5] overflow-hidden bg-line/40">
         {image ? (
           <Image
@@ -33,6 +34,7 @@ export function ProductCard({ product }: { product: Product }) {
         </h3>
         <p className="text-sm">{formatIDR(product.price)}</p>
       </div>
+      <LinkPending />
     </Link>
   );
 }
