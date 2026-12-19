@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LinkPending } from "@/components/link-pending";
 import { ProductCard } from "@/components/product-card";
-import { getDictionary } from "@/lib/i18n";
+import { categoryName, getDictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
 import { getCategories, getProducts } from "@/lib/queries";
 
@@ -43,7 +43,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
                 : "border-line text-muted hover:border-foreground hover:text-foreground"
             }`}
           >
-            {c.name}
+            {categoryName(locale, c)}
             <LinkPending variant="dot" />
           </Link>
         ))}
@@ -52,7 +52,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
       {products.length > 0 ? (
         <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} locale={locale} />
           ))}
         </div>
       ) : (

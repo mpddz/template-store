@@ -1,9 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LinkPending } from "@/components/link-pending";
+import { categoryName, type Locale } from "@/lib/i18n";
 import { formatIDR, type Product } from "@/lib/types";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  locale,
+}: {
+  product: Product;
+  locale: Locale;
+}) {
   const image = [...product.product_images].sort(
     (a, b) => a.sort_order - b.sort_order,
   )[0];
@@ -27,7 +34,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
       <div className="mt-3 space-y-1">
         <p className="text-xs uppercase tracking-widest text-muted">
-          {product.categories?.name ?? "Koleksi"}
+          {categoryName(locale, product.categories) ?? "Koleksi"}
         </p>
         <h3 className="text-sm font-medium group-hover:text-accent">
           {product.name}

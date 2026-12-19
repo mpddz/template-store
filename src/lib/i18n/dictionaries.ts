@@ -83,6 +83,10 @@ const id = {
     loading: "Masuk...",
     invalid: "Email atau password salah.",
   },
+  about: {
+    title: "Tentang",
+    tagline: "Ikuti kami di media sosial.",
+  },
   errors: {
     cart_empty: "Keranjang kosong.",
     fields_required: "Lengkapi nama, nomor HP, dan alamat.",
@@ -180,6 +184,10 @@ const en: Dictionary = {
     submit: "Sign In",
     loading: "Signing in...",
     invalid: "Wrong email or password.",
+  },
+  about: {
+    title: "About",
+    tagline: "Follow us on social media.",
   },
   errors: {
     cart_empty: "Your cart is empty.",

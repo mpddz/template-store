@@ -29,10 +29,7 @@ export async function SiteHeader() {
               {t.nav.shop}
               <LinkPending variant="dot" />
             </Link>
-            <Link
-              href="/#about"
-              className="transition-colors hover:text-foreground"
-            >
+            <Link href="/about" className="transition-colors hover:text-foreground">
               {t.nav.about}
               <LinkPending variant="dot" />
             </Link>

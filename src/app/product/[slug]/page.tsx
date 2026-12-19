@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
-import { getDictionary } from "@/lib/i18n";
+import { categoryName, getDictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
 import { getProductBySlug } from "@/lib/queries";
 import { formatIDR } from "@/lib/types";
@@ -65,7 +65,7 @@ export default async function ProductPage({
       <div className="flex flex-col gap-6 lg:pt-6">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-muted">
-            {product.categories?.name ?? t.product.collection}
+            {categoryName(locale, product.categories) ?? t.product.collection}
           </p>
           <h1 className="mt-2 font-serif text-4xl">{product.name}</h1>
           <p className="mt-3 text-2xl">{formatIDR(product.price)}</p>

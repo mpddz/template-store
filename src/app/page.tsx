@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LinkPending } from "@/components/link-pending";
 import { ProductCard } from "@/components/product-card";
-import { getDictionary } from "@/lib/i18n";
+import { categoryName, getDictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/server";
 import { getCategories, getProducts } from "@/lib/queries";
 
@@ -45,7 +45,7 @@ export default async function Home() {
                 href={`/shop?category=${category.slug}`}
                 className="border border-line px-5 py-2 text-sm uppercase tracking-widest text-muted transition-colors hover:border-foreground hover:text-foreground"
               >
-                {category.name}
+                {categoryName(locale, category)}
                 <LinkPending variant="dot" />
               </Link>
             ))}
@@ -68,20 +68,12 @@ export default async function Home() {
         {featured.length > 0 ? (
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
             {featured.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} locale={locale} />
             ))}
           </div>
         ) : (
           <p className="text-muted">{t.home.noProducts}</p>
         )}
-      </section>
-
-      {/* Tentang */}
-      <section id="about" className="scroll-mt-20 border-t border-line bg-line/20">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-20 text-center sm:px-6">
-          <h2 className="font-serif text-3xl">{t.home.aboutTitle}</h2>
-          <p className="max-w-xl text-muted">{t.home.aboutDesc}</p>
-        </div>
       </section>
     </div>
   );
